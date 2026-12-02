@@ -25,3 +25,8 @@ def refine():
 @pytest.fixture
 def peptide_pdb():
     return DATA / "peptide.pdb"
+
+
+@pytest.fixture
+def antibody_pdb():
+    return DATA / "antibody_unrefined.pdb"

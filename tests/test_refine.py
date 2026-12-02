@@ -66,3 +66,20 @@ def test_refine(refine, peptide_pdb, n_threads, monkeypatch, tmp_path):
     topology, positions = load(output_file)
     assert refine.bond_check(topology, positions)
     assert refine.cis_check(topology, positions)
+
+
+def test_refine_antibody(refine, antibody_pdb, monkeypatch, tmp_path):
+    # An unrefined ABodyBuilder2 prediction, which needs more than one
+    # round of minimisation.  An order of magnitude slower than the
+    # peptide tests, so only run it with the default platform.
+    monkeypatch.chdir(tmp_path)
+    output_file = tmp_path / "refined.pdb"
+
+    success = refine.refine(str(antibody_pdb), str(output_file))
+
+    assert success
+    topology, positions = load(output_file)
+    assert refine.bond_check(topology, positions)
+    assert refine.cis_check(topology, positions)
+    assert refine.stereo_check(topology, positions)
+    assert refine.clash_check(topology, positions)
